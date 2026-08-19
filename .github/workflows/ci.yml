@@ -28,7 +28,17 @@ jobs:
         shell: bash
         env:
           GO_MODULE_REPO: ${{ github.repository == 'bem-team/terraform-provider-bem-staging' && 'bem-team/bem-go-sdk-staging' || 'bem-team/bem-go-sdk' }}
-        run: git config --global url."https://x-access-token:${{ secrets.GO_REPO_READ_TOKEN }}@github.com/${GO_MODULE_REPO}".insteadOf "https://github.com/${GO_MODULE_REPO}"
+          GO_REPO_READ_TOKEN: ${{ secrets.GO_REPO_READ_TOKEN }}
+        run: |
+          # actions/checkout leaves a broad `http.https://github.com/.extraheader` carrying
+          # THIS repo's GITHUB_TOKEN, and an Authorization header beats credentials embedded
+          # in the URL -- so the insteadOf rewrite this step used to do was silently ignored
+          # and the accessibility probe in setup-go still 404'd. Setting a MORE SPECIFIC
+          # extraheader for just the Go SDK repo overrides it, because git resolves
+          # http.<url>.* by longest matching URL prefix (verified: a global specific entry
+          # beats a local broad one).
+          auth=$(printf 'x-access-token:%s' "$GO_REPO_READ_TOKEN" | base64 | tr -d '\n')
+          git config --global "http.https://github.com/${GO_MODULE_REPO}.extraheader" "Authorization: basic ${auth}"
 
       - uses: ./.github/actions/setup-go
 
@@ -53,7 +63,17 @@ jobs:
         shell: bash
         env:
           GO_MODULE_REPO: ${{ github.repository == 'bem-team/terraform-provider-bem-staging' && 'bem-team/bem-go-sdk-staging' || 'bem-team/bem-go-sdk' }}
-        run: git config --global url."https://x-access-token:${{ secrets.GO_REPO_READ_TOKEN }}@github.com/${GO_MODULE_REPO}".insteadOf "https://github.com/${GO_MODULE_REPO}"
+          GO_REPO_READ_TOKEN: ${{ secrets.GO_REPO_READ_TOKEN }}
+        run: |
+          # actions/checkout leaves a broad `http.https://github.com/.extraheader` carrying
+          # THIS repo's GITHUB_TOKEN, and an Authorization header beats credentials embedded
+          # in the URL -- so the insteadOf rewrite this step used to do was silently ignored
+          # and the accessibility probe in setup-go still 404'd. Setting a MORE SPECIFIC
+          # extraheader for just the Go SDK repo overrides it, because git resolves
+          # http.<url>.* by longest matching URL prefix (verified: a global specific entry
+          # beats a local broad one).
+          auth=$(printf 'x-access-token:%s' "$GO_REPO_READ_TOKEN" | base64 | tr -d '\n')
+          git config --global "http.https://github.com/${GO_MODULE_REPO}.extraheader" "Authorization: basic ${auth}"
 
       - uses: ./.github/actions/setup-go
 
