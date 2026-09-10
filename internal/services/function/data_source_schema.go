@@ -66,7 +66,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						Computed:    true,
 					},
 					"type": schema.StringAttribute{
-						Description: `Available values: "transform", "extract", "analyze", "classify", "send", "split", "join", "payload_shaping", "enrich", "parse", "render".`,
+						Description: `Available values: "transform", "extract", "analyze", "classify", "send", "split", "join", "payload_shaping", "enrich", "parse", "render", "evaluation".`,
 						Computed:    true,
 						Validators: []validator.String{
 							stringvalidator.OneOfCaseInsensitive(
@@ -81,6 +81,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								"enrich",
 								"parse",
 								"render",
+								"evaluation",
 							),
 						},
 					},
@@ -626,6 +627,10 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 								},
 							},
 						},
+					},
+					"evaluation_version": schema.StringAttribute{
+						Description: "Evaluation version to run (e.g. `0.1.0-gemini`).",
+						Computed:    true,
 					},
 				},
 			},

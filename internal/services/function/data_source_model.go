@@ -139,6 +139,7 @@ type FunctionFunctionDataSourceModel struct {
 	ExtraConfig             customfield.NestedObject[FunctionFunctionExtraConfigDataSourceModel]             `tfsdk:"extra_config" json:"extraConfig,computed"`
 	ParseConfig             customfield.NestedObject[FunctionFunctionParseConfigDataSourceModel]             `tfsdk:"parse_config" json:"parseConfig,computed"`
 	RenderConfig            customfield.NestedObject[FunctionFunctionRenderConfigDataSourceModel]            `tfsdk:"render_config" json:"renderConfig,computed"`
+	EvaluationVersion       types.String                                                                     `tfsdk:"evaluation_version" json:"evaluationVersion,computed"`
 }
 
 type FunctionFunctionAuditDataSourceModel struct {

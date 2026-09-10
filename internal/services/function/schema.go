@@ -38,7 +38,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				Required:    true,
 			},
 			"type": schema.StringAttribute{
-				Description: `Available values: "extract", "classify", "send", "split", "join", "payload_shaping", "enrich", "parse", "render".`,
+				Description: `Available values: "extract", "classify", "send", "split", "join", "payload_shaping", "enrich", "parse", "render", "evaluation".`,
 				Required:    true,
 				Validators: []validator.String{
 					stringvalidator.OneOfCaseInsensitive(
@@ -51,6 +51,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 						"enrich",
 						"parse",
 						"render",
+						"evaluation",
 					),
 				},
 			},
@@ -78,6 +79,10 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				Description: "Whether bounding box extraction is enabled. Applies to vision input types\n(pdf, png, jpeg, heic, heif, webp) that dispatch through the analyze path.\nWhen true, the function returns the document regions (page, coordinates) from which each\nfield was extracted. Enabling this automatically configures the function to use the bounding\nbox model. Disabling resets to the default.",
 				Optional:    true,
 				Computed:    true,
+			},
+			"evaluation_version": schema.StringAttribute{
+				Description: "Evaluation version to run (e.g. `0.1.0-gemini`).",
+				Optional:    true,
 			},
 			"google_drive_folder_id": schema.StringAttribute{
 				Description: "Google Drive folder ID. Required when destinationType is google_drive. Managed via Paragon OAuth.",
@@ -474,7 +479,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 						Computed:    true,
 					},
 					"type": schema.StringAttribute{
-						Description: `Available values: "transform", "extract", "analyze", "classify", "send", "split", "join", "payload_shaping", "enrich", "parse", "render".`,
+						Description: `Available values: "transform", "extract", "analyze", "classify", "send", "split", "join", "payload_shaping", "enrich", "parse", "render", "evaluation".`,
 						Computed:    true,
 						Validators: []validator.String{
 							stringvalidator.OneOfCaseInsensitive(
@@ -489,6 +494,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 								"enrich",
 								"parse",
 								"render",
+								"evaluation",
 							),
 						},
 					},
@@ -1041,6 +1047,10 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 								},
 							},
 						},
+					},
+					"evaluation_version": schema.StringAttribute{
+						Description: "Evaluation version to run (e.g. `0.1.0-gemini`).",
+						Computed:    true,
 					},
 				},
 			},

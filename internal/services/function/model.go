@@ -20,6 +20,7 @@ type FunctionModel struct {
 	DestinationType         types.String                                    `tfsdk:"destination_type" json:"destinationType,optional,no_refresh,full_replace"`
 	DisplayName             types.String                                    `tfsdk:"display_name" json:"displayName,optional,no_refresh"`
 	EnableBoundingBoxes     types.Bool                                      `tfsdk:"enable_bounding_boxes" json:"enableBoundingBoxes,computed_optional,no_refresh"`
+	EvaluationVersion       types.String                                    `tfsdk:"evaluation_version" json:"evaluationVersion,optional,no_refresh"`
 	GoogleDriveFolderID     types.String                                    `tfsdk:"google_drive_folder_id" json:"googleDriveFolderId,optional,no_refresh,full_replace"`
 	JoinType                types.String                                    `tfsdk:"join_type" json:"joinType,optional,no_refresh"`
 	NativeVisualInput       types.Bool                                      `tfsdk:"native_visual_input" json:"nativeVisualInput,optional,no_refresh"`
@@ -222,6 +223,7 @@ type FunctionFunctionModel struct {
 	ExtraConfig             customfield.NestedObject[FunctionFunctionExtraConfigModel]             `tfsdk:"extra_config" json:"extraConfig,computed"`
 	ParseConfig             customfield.NestedObject[FunctionFunctionParseConfigModel]             `tfsdk:"parse_config" json:"parseConfig,computed"`
 	RenderConfig            customfield.NestedObject[FunctionFunctionRenderConfigModel]            `tfsdk:"render_config" json:"renderConfig,computed"`
+	EvaluationVersion       types.String                                                           `tfsdk:"evaluation_version" json:"evaluationVersion,computed"`
 }
 
 type FunctionFunctionAuditModel struct {
