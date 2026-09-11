@@ -81,7 +81,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				Computed:    true,
 			},
 			"evaluation_version": schema.StringAttribute{
-				Description: "Evaluation version to run (e.g. `0.1.0-gemini`).",
+				Description: "Evaluation version to run (e.g. `0.1.0-gemini`). Required at create\ntime. Update bodies may omit this to leave the current version in\nplace.",
 				Optional:    true,
 			},
 			"google_drive_folder_id": schema.StringAttribute{
