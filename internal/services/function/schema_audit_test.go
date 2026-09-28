@@ -58,6 +58,9 @@ func TestAudit_PlainOptionalNoRefreshAttributes(t *testing.T) {
 		"pre_count",
 		"tabular_chunking_enabled",
 		"enable_bounding_boxes",
+		// Required on extract function responses (the API always returns it), so a
+		// configuration that omits it gets the server's value back.
+		"super_extract",
 	}
 	for _, name := range mustBeComputed {
 		attribute, ok := rschema.Attributes[name]

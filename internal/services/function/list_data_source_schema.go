@@ -300,6 +300,10 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 							Description: "Reducing the risk of the model stopping early on long documents.\nTrade-off: Increases total latency.",
 							Computed:    true,
 						},
+						"super_extract": schema.BoolAttribute{
+							Description: "Whether super extract is enabled. When true, a PDF of five or more pages is extracted in\npage chunks, and each chunk runs with context read from the whole document. A PDF too\nshort to split, an output schema with no top-level array field, any other file type, and\na function with `enableBoundingBoxes` set all extract on the standard path instead.",
+							Computed:    true,
+						},
 						"classifications": schema.ListNestedAttribute{
 							Description: "List of classifications a classify function can produce. Shares the underlying route list shape.",
 							Computed:    true,

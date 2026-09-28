@@ -127,6 +127,11 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 					stringvalidator.OneOfCaseInsensitive("print_page", "semantic_page"),
 				},
 			},
+			"super_extract": schema.BoolAttribute{
+				Description: "Whether super extract is enabled. When true, a PDF of five or more pages is extracted in\npage chunks, and each chunk runs with context read from the whole document. A PDF too\nshort to split, an output schema with no top-level array field, any other file type, and\na function with `enableBoundingBoxes` set all extract on the standard path instead.",
+				Optional:    true,
+				Computed:    true,
+			},
 			"tabular_chunking_enabled": schema.BoolAttribute{
 				Description: "Whether tabular chunking is enabled. When true, tables in CSV/Excel files are processed\nin row batches rather than all at once.",
 				Optional:    true,
@@ -648,6 +653,10 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 					},
 					"pre_count": schema.BoolAttribute{
 						Description: "Reducing the risk of the model stopping early on long documents.\nTrade-off: Increases total latency.",
+						Computed:    true,
+					},
+					"super_extract": schema.BoolAttribute{
+						Description: "Whether super extract is enabled. When true, a PDF of five or more pages is extracted in\npage chunks, and each chunk runs with context read from the whole document. A PDF too\nshort to split, an output schema with no top-level array field, any other file type, and\na function with `enableBoundingBoxes` set all extract on the standard path instead.",
 						Computed:    true,
 					},
 					"classifications": schema.ListNestedAttribute{

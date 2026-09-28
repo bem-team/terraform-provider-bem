@@ -30,6 +30,7 @@ type FunctionModel struct {
 	S3Prefix                types.String                                    `tfsdk:"s3_prefix" json:"s3Prefix,optional,no_refresh,full_replace"`
 	ShapingSchema           types.String                                    `tfsdk:"shaping_schema" json:"shapingSchema,optional,no_refresh,full_replace"`
 	SplitType               types.String                                    `tfsdk:"split_type" json:"splitType,optional,no_refresh"`
+	SuperExtract            types.Bool                                      `tfsdk:"super_extract" json:"superExtract,computed_optional,no_refresh"`
 	TabularChunkingEnabled  types.Bool                                      `tfsdk:"tabular_chunking_enabled" json:"tabularChunkingEnabled,computed_optional,no_refresh"`
 	WebhookSigningEnabled   types.Bool                                      `tfsdk:"webhook_signing_enabled" json:"webhookSigningEnabled,optional,no_refresh,full_replace"`
 	WebhookURL              types.String                                    `tfsdk:"webhook_url" json:"webhookUrl,optional,no_refresh,full_replace"`
@@ -205,6 +206,7 @@ type FunctionFunctionModel struct {
 	UsedInWorkflows         customfield.NestedObjectList[FunctionFunctionUsedInWorkflowsModel]     `tfsdk:"used_in_workflows" json:"usedInWorkflows,computed"`
 	EnableBoundingBoxes     types.Bool                                                             `tfsdk:"enable_bounding_boxes" json:"enableBoundingBoxes,computed"`
 	PreCount                types.Bool                                                             `tfsdk:"pre_count" json:"preCount,computed"`
+	SuperExtract            types.Bool                                                             `tfsdk:"super_extract" json:"superExtract,computed"`
 	Classifications         customfield.NestedObjectList[FunctionFunctionClassificationsModel]     `tfsdk:"classifications" json:"classifications,computed"`
 	Description             types.String                                                           `tfsdk:"description" json:"description,computed"`
 	NativeVisualInput       types.Bool                                                             `tfsdk:"native_visual_input" json:"nativeVisualInput,computed"`

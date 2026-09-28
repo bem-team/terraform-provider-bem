@@ -43,6 +43,7 @@ resource "bem_function" "example_function" {
   }
   output_schema_name = "outputSchemaName"
   pre_count = true
+  super_extract = true
   tabular_chunking_enabled = true
   tags = ["string"]
 }
