@@ -156,7 +156,7 @@ func TestPreserveServerDefaults_RestoresOmittedOptionalComputedLeaf(t *testing.T
 // to adopt that null: the framework marks it unknown, the guard then diffs
 // unknown-vs-null, declines, and the plan never settles. This is not
 // hypothetical - it is what made an enrich function churn forever once
-// pre_count / tabular_chunking_enabled / enable_bounding_boxes became
+// tabular_chunking_enabled / enable_bounding_boxes became
 // Optional+Computed, because the API returns those for an extract function and
 // omits them for every other type.
 //

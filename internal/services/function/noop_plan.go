@@ -245,7 +245,7 @@ func preserveServerDefaults(
 		//
 		// Adopted for PRIMITIVES only, which is what makes it safe. The attributes
 		// that need it are the ones the API assigns per function type:
-		// pre_count / tabular_chunking_enabled / enable_bounding_boxes are returned
+		// tabular_chunking_enabled / enable_bounding_boxes are returned
 		// for an extract function and absent for every other type. Being
 		// Optional+Computed (they have to be - the server assigns them, and a
 		// plain-Optional attribute cannot be planned back to a server value at all,

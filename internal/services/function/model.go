@@ -25,7 +25,6 @@ type FunctionModel struct {
 	JoinType                types.String                                    `tfsdk:"join_type" json:"joinType,optional,no_refresh"`
 	NativeVisualInput       types.Bool                                      `tfsdk:"native_visual_input" json:"nativeVisualInput,optional,no_refresh"`
 	OutputSchemaName        types.String                                    `tfsdk:"output_schema_name" json:"outputSchemaName,optional,no_refresh"`
-	PreCount                types.Bool                                      `tfsdk:"pre_count" json:"preCount,computed_optional,no_refresh"`
 	S3Bucket                types.String                                    `tfsdk:"s3_bucket" json:"s3Bucket,optional,no_refresh,full_replace"`
 	S3Prefix                types.String                                    `tfsdk:"s3_prefix" json:"s3Prefix,optional,no_refresh,full_replace"`
 	ShapingSchema           types.String                                    `tfsdk:"shaping_schema" json:"shapingSchema,optional,no_refresh,full_replace"`
@@ -205,7 +204,6 @@ type FunctionFunctionModel struct {
 	Tags                    customfield.List[types.String]                                         `tfsdk:"tags" json:"tags,computed"`
 	UsedInWorkflows         customfield.NestedObjectList[FunctionFunctionUsedInWorkflowsModel]     `tfsdk:"used_in_workflows" json:"usedInWorkflows,computed"`
 	EnableBoundingBoxes     types.Bool                                                             `tfsdk:"enable_bounding_boxes" json:"enableBoundingBoxes,computed"`
-	PreCount                types.Bool                                                             `tfsdk:"pre_count" json:"preCount,computed"`
 	SuperExtract            types.Bool                                                             `tfsdk:"super_extract" json:"superExtract,computed"`
 	Classifications         customfield.NestedObjectList[FunctionFunctionClassificationsModel]     `tfsdk:"classifications" json:"classifications,computed"`
 	Description             types.String                                                           `tfsdk:"description" json:"description,computed"`

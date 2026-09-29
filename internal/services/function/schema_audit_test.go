@@ -37,7 +37,6 @@ import (
 //
 //	description               ""                        every type
 //	tags                      []                        every type
-//	pre_count                 false                     extract only
 //	tabular_chunking_enabled  false                     extract only
 //	enable_bounding_boxes     false                     extract only
 //	parse_config              {extract_entities: true,  parse only
@@ -55,7 +54,6 @@ func TestAudit_PlainOptionalNoRefreshAttributes(t *testing.T) {
 	mustBeComputed := []string{
 		"description",
 		"tags",
-		"pre_count",
 		"tabular_chunking_enabled",
 		"enable_bounding_boxes",
 		// Required on extract function responses (the API always returns it), so a

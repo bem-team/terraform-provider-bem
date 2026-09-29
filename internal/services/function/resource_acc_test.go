@@ -401,7 +401,6 @@ resource "bem_function" "minimal" {
 //	tags                     -> []
 //	tabular_chunking_enabled -> false
 //	enable_bounding_boxes    -> false
-//	pre_count                -> false
 //	config                   -> {"steps": null}
 //
 // This cannot be repaired in ModifyPlan. Terraform core requires the planned
