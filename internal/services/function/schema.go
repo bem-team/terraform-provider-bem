@@ -81,8 +81,9 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				Computed:    true,
 			},
 			"evaluation_version": schema.StringAttribute{
-				Description: "Evaluation version to run (e.g. `0.1.0-gemini`). Required at create\ntime. Update bodies may omit this to leave the current version in\nplace.",
-				Optional:    true,
+				Description:        "Deprecated. Accepted and ignored.",
+				Optional:           true,
+				DeprecationMessage: "This attribute is deprecated.",
 			},
 			"google_drive_folder_id": schema.StringAttribute{
 				Description: "Google Drive folder ID. Required when destinationType is google_drive. Managed via Paragon OAuth.",
@@ -1049,7 +1050,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 						},
 					},
 					"evaluation_version": schema.StringAttribute{
-						Description: "Evaluation version to run (e.g. `0.1.0-gemini`).",
+						Description: "Label of the evaluator that grades this function's output. Always `0.2.0`.",
 						Computed:    true,
 					},
 				},

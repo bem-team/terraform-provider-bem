@@ -629,7 +629,7 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 						},
 					},
 					"evaluation_version": schema.StringAttribute{
-						Description: "Evaluation version to run (e.g. `0.1.0-gemini`).",
+						Description: "Label of the evaluator that grades this function's output. Always `0.2.0`.",
 						Computed:    true,
 					},
 				},
