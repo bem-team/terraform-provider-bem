@@ -628,10 +628,6 @@ func DataSourceSchema(ctx context.Context) schema.Schema {
 							},
 						},
 					},
-					"evaluation_version": schema.StringAttribute{
-						Description: "Label of the evaluator that grades this function's output. Always `0.2.0`.",
-						Computed:    true,
-					},
 				},
 			},
 			"find_one_by": schema.SingleNestedAttribute{
