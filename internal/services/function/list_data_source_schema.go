@@ -59,6 +59,8 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 							"enrich",
 							"parse",
 							"render",
+							"read_memory",
+							"write_memory",
 						),
 					),
 				},
@@ -129,7 +131,7 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 							Computed:    true,
 						},
 						"type": schema.StringAttribute{
-							Description: `Available values: "transform", "extract", "analyze", "classify", "send", "split", "join", "payload_shaping", "enrich", "parse", "render", "evaluation".`,
+							Description: `Available values: "transform", "extract", "analyze", "classify", "send", "split", "join", "payload_shaping", "enrich", "parse", "render", "evaluation", "read_memory", "write_memory".`,
 							Computed:    true,
 							Validators: []validator.String{
 								stringvalidator.OneOfCaseInsensitive(
@@ -145,6 +147,8 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 									"parse",
 									"render",
 									"evaluation",
+									"read_memory",
+									"write_memory",
 								),
 							},
 						},
@@ -688,6 +692,21 @@ func ListDataSourceSchema(ctx context.Context) schema.Schema {
 											ElementType: types.StringType,
 										},
 									},
+								},
+							},
+						},
+						"write_memory_config": schema.SingleNestedAttribute{
+							Description: "The kind and kind version the function saves entries under. Omitted when\nbem cannot resolve the stored kind version.",
+							Computed:    true,
+							CustomType:  customfield.NewNestedObjectType[FunctionsWriteMemoryConfigDataSourceModel](ctx),
+							Attributes: map[string]schema.Attribute{
+								"kind_name": schema.StringAttribute{
+									Description: "Name of the kind. An unknown kind returns `400` with `MEMORY_KIND_NOT_FOUND`.",
+									Computed:    true,
+								},
+								"kind_version_num": schema.Int64Attribute{
+									Description: "Number of the kind version, 1 or greater. An unknown version returns `400` with `MEMORY_KIND_VERSION_NOT_FOUND`.",
+									Computed:    true,
 								},
 							},
 						},

@@ -141,6 +141,7 @@ type FunctionsItemsDataSourceModel struct {
 	ExtraConfig             customfield.NestedObject[FunctionsExtraConfigDataSourceModel]             `tfsdk:"extra_config" json:"extraConfig,computed"`
 	ParseConfig             customfield.NestedObject[FunctionsParseConfigDataSourceModel]             `tfsdk:"parse_config" json:"parseConfig,computed"`
 	RenderConfig            customfield.NestedObject[FunctionsRenderConfigDataSourceModel]            `tfsdk:"render_config" json:"renderConfig,computed"`
+	WriteMemoryConfig       customfield.NestedObject[FunctionsWriteMemoryConfigDataSourceModel]       `tfsdk:"write_memory_config" json:"writeMemoryConfig,computed"`
 }
 
 type FunctionsAuditDataSourceModel struct {
@@ -281,4 +282,9 @@ type FunctionsRenderConfigTemplateDataSourceModel struct {
 type FunctionsRenderConfigTemplatePlaceholdersDataSourceModel struct {
 	BlockKeys  customfield.List[types.String] `tfsdk:"block_keys" json:"blockKeys,computed"`
 	StringKeys customfield.List[types.String] `tfsdk:"string_keys" json:"stringKeys,computed"`
+}
+
+type FunctionsWriteMemoryConfigDataSourceModel struct {
+	KindName       types.String `tfsdk:"kind_name" json:"kindName,computed"`
+	KindVersionNum types.Int64  `tfsdk:"kind_version_num" json:"kindVersionNum,computed"`
 }

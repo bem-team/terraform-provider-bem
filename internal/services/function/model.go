@@ -39,6 +39,7 @@ type FunctionModel struct {
 	PrintPageSplitConfig    *FunctionPrintPageSplitConfigModel              `tfsdk:"print_page_split_config" json:"printPageSplitConfig,optional,no_refresh"`
 	RenderConfig            *FunctionRenderConfigModel                      `tfsdk:"render_config" json:"renderConfig,optional,no_refresh"`
 	SemanticPageSplitConfig *FunctionSemanticPageSplitConfigModel           `tfsdk:"semantic_page_split_config" json:"semanticPageSplitConfig,optional,no_refresh"`
+	WriteMemoryConfig       *FunctionWriteMemoryConfigModel                 `tfsdk:"write_memory_config" json:"writeMemoryConfig,optional,no_refresh"`
 	OutputSchema            jsontypes.Normalized                            `tfsdk:"output_schema" json:"outputSchema,optional,no_refresh"`
 	Config                  customfield.NestedObject[FunctionConfigModel]   `tfsdk:"config" json:"config,computed_optional,no_refresh,full_replace"`
 	Function                customfield.NestedObject[FunctionFunctionModel] `tfsdk:"function" json:"function,computed"`
@@ -155,6 +156,11 @@ type FunctionSemanticPageSplitConfigItemClassesModel struct {
 	NextFunctionName types.String `tfsdk:"next_function_name" json:"nextFunctionName,optional"`
 }
 
+type FunctionWriteMemoryConfigModel struct {
+	KindName       types.String `tfsdk:"kind_name" json:"kindName,required"`
+	KindVersionNum types.Int64  `tfsdk:"kind_version_num" json:"kindVersionNum,required"`
+}
+
 type FunctionConfigModel struct {
 	Steps     *[]*FunctionConfigStepsModel                               `tfsdk:"steps" json:"steps,required"`
 	Endpoints customfield.NestedObjectList[FunctionConfigEndpointsModel] `tfsdk:"endpoints" json:"endpoints,computed_optional"`
@@ -222,6 +228,7 @@ type FunctionFunctionModel struct {
 	ExtraConfig             customfield.NestedObject[FunctionFunctionExtraConfigModel]             `tfsdk:"extra_config" json:"extraConfig,computed"`
 	ParseConfig             customfield.NestedObject[FunctionFunctionParseConfigModel]             `tfsdk:"parse_config" json:"parseConfig,computed"`
 	RenderConfig            customfield.NestedObject[FunctionFunctionRenderConfigModel]            `tfsdk:"render_config" json:"renderConfig,computed"`
+	WriteMemoryConfig       customfield.NestedObject[FunctionFunctionWriteMemoryConfigModel]       `tfsdk:"write_memory_config" json:"writeMemoryConfig,computed"`
 }
 
 type FunctionFunctionAuditModel struct {
@@ -362,4 +369,9 @@ type FunctionFunctionRenderConfigTemplateModel struct {
 type FunctionFunctionRenderConfigTemplatePlaceholdersModel struct {
 	BlockKeys  customfield.List[types.String] `tfsdk:"block_keys" json:"blockKeys,computed"`
 	StringKeys customfield.List[types.String] `tfsdk:"string_keys" json:"stringKeys,computed"`
+}
+
+type FunctionFunctionWriteMemoryConfigModel struct {
+	KindName       types.String `tfsdk:"kind_name" json:"kindName,computed"`
+	KindVersionNum types.Int64  `tfsdk:"kind_version_num" json:"kindVersionNum,computed"`
 }

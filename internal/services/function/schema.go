@@ -38,7 +38,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 				Required:    true,
 			},
 			"type": schema.StringAttribute{
-				Description: `Available values: "extract", "classify", "send", "split", "join", "payload_shaping", "enrich", "parse", "render", "evaluation".`,
+				Description: `Available values: "extract", "classify", "send", "split", "join", "payload_shaping", "enrich", "parse", "render", "evaluation", "read_memory", "write_memory".`,
 				Required:    true,
 				Validators: []validator.String{
 					stringvalidator.OneOfCaseInsensitive(
@@ -52,6 +52,8 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 						"parse",
 						"render",
 						"evaluation",
+						"read_memory",
+						"write_memory",
 					),
 				},
 			},
@@ -278,6 +280,20 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 					},
 				},
 			},
+			"write_memory_config": schema.SingleNestedAttribute{
+				Description: "The kind and kind version the function saves entries under. Required at create time.",
+				Optional:    true,
+				Attributes: map[string]schema.Attribute{
+					"kind_name": schema.StringAttribute{
+						Description: "Name of the kind. An unknown kind returns `400` with `MEMORY_KIND_NOT_FOUND`.",
+						Required:    true,
+					},
+					"kind_version_num": schema.Int64Attribute{
+						Description: "Number of the kind version, 1 or greater. An unknown version returns `400` with `MEMORY_KIND_VERSION_NOT_FOUND`.",
+						Required:    true,
+					},
+				},
+			},
 			"output_schema": schema.StringAttribute{
 				Description: "Desired output structure defined in standard JSON Schema convention.",
 				Optional:    true,
@@ -475,7 +491,7 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 						Computed:    true,
 					},
 					"type": schema.StringAttribute{
-						Description: `Available values: "transform", "extract", "analyze", "classify", "send", "split", "join", "payload_shaping", "enrich", "parse", "render", "evaluation".`,
+						Description: `Available values: "transform", "extract", "analyze", "classify", "send", "split", "join", "payload_shaping", "enrich", "parse", "render", "evaluation", "read_memory", "write_memory".`,
 						Computed:    true,
 						Validators: []validator.String{
 							stringvalidator.OneOfCaseInsensitive(
@@ -491,6 +507,8 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 								"parse",
 								"render",
 								"evaluation",
+								"read_memory",
+								"write_memory",
 							),
 						},
 					},
@@ -1041,6 +1059,21 @@ func ResourceSchema(ctx context.Context) schema.Schema {
 										ElementType: types.StringType,
 									},
 								},
+							},
+						},
+					},
+					"write_memory_config": schema.SingleNestedAttribute{
+						Description: "The kind and kind version the function saves entries under. Omitted when\nbem cannot resolve the stored kind version.",
+						Computed:    true,
+						CustomType:  customfield.NewNestedObjectType[FunctionFunctionWriteMemoryConfigModel](ctx),
+						Attributes: map[string]schema.Attribute{
+							"kind_name": schema.StringAttribute{
+								Description: "Name of the kind. An unknown kind returns `400` with `MEMORY_KIND_NOT_FOUND`.",
+								Computed:    true,
+							},
+							"kind_version_num": schema.Int64Attribute{
+								Description: "Number of the kind version, 1 or greater. An unknown version returns `400` with `MEMORY_KIND_VERSION_NOT_FOUND`.",
+								Computed:    true,
 							},
 						},
 					},
