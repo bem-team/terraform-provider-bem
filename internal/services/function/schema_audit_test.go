@@ -122,6 +122,7 @@ func TestAudit_PlainOptionalNoRefreshAttributes(t *testing.T) {
 		"split_type":                 "not server-assigned",
 		"webhook_signing_enabled":    "not server-assigned",
 		"webhook_url":                "not server-assigned",
+		"write_memory_config":        "not server-assigned",
 
 		// OPEN, and unlike extra_config this one is a viable Optional+Computed
 		// candidate. The API assigns it for a parse function, so an imported parse
