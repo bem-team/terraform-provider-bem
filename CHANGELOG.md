@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.16.0](https://github.com/bem-team/terraform-provider-bem/compare/v0.15.0...v0.16.0) (2026-12-07)
+
+
+### Features
+
+* **eval:** collapse evaluation to the 0.2.0 grader ([eb84099](https://github.com/bem-team/terraform-provider-bem/commit/eb84099f71cea3ab01bd38788380072d01cd9c09))
+
+
+### Bug Fixes
+
+* **ci:** authenticate the Go SDK probe with a repo-specific extraheader ([aebe192](https://github.com/bem-team/terraform-provider-bem/commit/aebe1928541fbf6f41342cdcd83c11d319d7a688))
+
+
+### Documentation
+
+* add the Structured Memory guide and reference ([37ff05a](https://github.com/bem-team/terraform-provider-bem/commit/37ff05a6e0dfb6c2d34b9025cf7c4529b4f9ffa7))
+
 ## [0.15.0](https://github.com/bem-team/terraform-provider-bem/compare/v0.14.1...v0.15.0) (2026-08-19)
 
 
