@@ -37,8 +37,11 @@ jobs:
           # extraheader for just the Go SDK repo overrides it, because git resolves
           # http.<url>.* by longest matching URL prefix (verified: a global specific entry
           # beats a local broad one).
-          auth=$(printf 'x-access-token:%s' "$GO_REPO_READ_TOKEN" | base64 | tr -d '\n')
-          git config --global "http.https://github.com/${GO_MODULE_REPO}.extraheader" "Authorization: basic ${auth}"
+          # The production repo has no GO_REPO_READ_TOKEN; it reads the public Go SDK with checkout's token.
+          if [ -n "$GO_REPO_READ_TOKEN" ]; then
+            auth=$(printf 'x-access-token:%s' "$GO_REPO_READ_TOKEN" | base64 | tr -d '\n')
+            git config --global "http.https://github.com/${GO_MODULE_REPO}.extraheader" "Authorization: basic ${auth}"
+          fi
 
       - uses: ./.github/actions/setup-go
 
@@ -72,8 +75,11 @@ jobs:
           # extraheader for just the Go SDK repo overrides it, because git resolves
           # http.<url>.* by longest matching URL prefix (verified: a global specific entry
           # beats a local broad one).
-          auth=$(printf 'x-access-token:%s' "$GO_REPO_READ_TOKEN" | base64 | tr -d '\n')
-          git config --global "http.https://github.com/${GO_MODULE_REPO}.extraheader" "Authorization: basic ${auth}"
+          # The production repo has no GO_REPO_READ_TOKEN; it reads the public Go SDK with checkout's token.
+          if [ -n "$GO_REPO_READ_TOKEN" ]; then
+            auth=$(printf 'x-access-token:%s' "$GO_REPO_READ_TOKEN" | base64 | tr -d '\n')
+            git config --global "http.https://github.com/${GO_MODULE_REPO}.extraheader" "Authorization: basic ${auth}"
+          fi
 
       - uses: ./.github/actions/setup-go
 
