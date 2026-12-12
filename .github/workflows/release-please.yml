@@ -5,16 +5,34 @@ on:
       - main
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   release-please:
     if: github.repository == 'bem-team/terraform-provider-bem'
     runs-on: ubuntu-latest
+    # sdk-release holds the bem-sdk-release app key as SDK_APP_CLIENT_ID and
+    # SDK_APP_PRIVATE_KEY, and admits runs on main only.
+    environment:
+      name: sdk-release
+      deployment: false
 
     steps:
+      - name: Create the release token
+        # Covers this repo only. A release published with an app token starts the
+        # publish workflow.
+        id: release-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.SDK_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SDK_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          # release-please rebuilds its branch on main, and main can hold a workflow
+          # file change that a promote brought.
+          permission-workflows: write
+
       - uses: googleapis/release-please-action@5c625bfb5d1ff62eadeeb3772007f7f66fdcf071 # v4.4.1
         id: release
         with:
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          token: ${{ steps.release-token.outputs.token }}

@@ -27,24 +27,41 @@ jobs:
       github.repository == 'bem-team/terraform-provider-bem-staging' &&
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'repository_dispatch')
     permissions:
-      contents: write
+      contents: read
+    # sdk-release holds the bem-sdk-release app key as SDK_APP_CLIENT_ID and
+    # SDK_APP_PRIVATE_KEY, and admits runs on main only.
+    environment:
+      name: sdk-release
+      deployment: false
     concurrency:
       group: stlc-back-sync
       cancel-in-progress: true
     env:
       PRODUCTION_REPO: bem-team/terraform-provider-bem
     steps:
+      - name: Create the release token
+        # Covers this repo only. Checkout persists it, and the push to main uses it.
+        id: release-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.SDK_APP_CLIENT_ID }}
+          private-key: ${{ secrets.SDK_APP_PRIVATE_KEY }}
+          permission-contents: write
+          # Production main can hold a workflow file change from a pull request merged there.
+          permission-workflows: write
+
       - name: Check out staging
-        uses: actions/checkout@v6
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           fetch-depth: 0
+          token: ${{ steps.release-token.outputs.token }}
 
       - name: Fetch production main
         env:
           PRODUCTION_REPO_TOKEN: ${{ secrets.PRODUCTION_REPO_TOKEN }}
         run: |
           # Public production reads with no credential; a private production
-          # repo needs PRODUCTION_REPO_TOKEN (the same token the promote uses).
+          # repo needs PRODUCTION_REPO_TOKEN.
           if [ -n "${PRODUCTION_REPO_TOKEN:-}" ]; then
             git remote add production "https://x-access-token:${PRODUCTION_REPO_TOKEN}@github.com/${PRODUCTION_REPO}.git"
           else
@@ -151,10 +168,13 @@ jobs:
     # When out-of-band custom code lands on staging main, tell the config repo to
     # re-seal now instead of waiting for its scheduled sync. The loop guards skip
     # stlc's own pushes, so the bot's commits can't trigger a re-seal loop.
+    # The condition skips pushes by bem-sdk-release[bot], the identity that runs the
+    # back-sync. The config repo's scheduled sync seals what a back-sync brings.
     runs-on: ${{ vars.STLC_RUNNER || 'ubuntu-latest' }}
     if: >-
       github.repository == 'bem-team/terraform-provider-bem-staging' &&
-      github.event_name == 'push'
+      github.event_name == 'push' &&
+      github.actor != 'bem-sdk-release[bot]'
     permissions:
       contents: read
     concurrency:

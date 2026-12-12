@@ -44,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           # Public production reads with no credential; a private production
-          # repo needs PRODUCTION_REPO_TOKEN (the same token the promote uses).
+          # repo needs PRODUCTION_REPO_TOKEN.
           if [ -n "${PRODUCTION_REPO_TOKEN:-}" ]; then
             git remote add production "https://x-access-token:${PRODUCTION_REPO_TOKEN}@github.com/${PRODUCTION_REPO}.git"
           else
