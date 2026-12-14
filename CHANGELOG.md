@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.0](https://github.com/bem-team/terraform-provider-bem/compare/v0.16.0...v0.17.0) (2026-12-12)
+
+
+### Features
+
+* multiple API key management and permission enforcement ([fe2edcc](https://github.com/bem-team/terraform-provider-bem/commit/fe2edcc777c4c4d072f65d9eebbeee89a275c693))
+
 ## [0.16.0](https://github.com/bem-team/terraform-provider-bem/compare/v0.15.0...v0.16.0) (2026-12-07)
 
 
